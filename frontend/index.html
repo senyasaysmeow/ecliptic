@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ecliptic - Photo Gallery</title>
+  <meta name="description" content="Private photo gallery with semantic search">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* === Base Styles === */
+    :root {
+      --rp-base: #191724;
+      --rp-surface: #1f1d2e;
+      --rp-overlay: #26233a;
+      --rp-muted: #6e6a86;
+      --rp-subtle: #908caa;
+      --rp-text: #e0def4;
+      --rp-love: #eb6f92;
+      --rp-gold: #f6c177;
+      --rp-rose: #ebbcba;
+      --rp-pine: #31748f;
+      --rp-foam: #9ccfd8;
+      --rp-iris: #c4a7e7;
+      --rp-highlight-low: #21202e;
+      --rp-highlight-med: #403d52;
+      --rp-highlight-high: #524f67;
+    }
+
+    html {
+      background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAMAAAAp4XiDAAAAUVBMVEWFhYWDg4N3d3dtbW17e3t1dXWBgYGHh4d5eXlzc3OLi4ubm5uVlZWPj4+NjY19fX2JiYl/f39ra2uRkZGZmZlpaWmXl5dvb29xcXGTk5NnZ2c8TV1mAAAAG3RSTlNAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAvEOwtAAAFVklEQVR4XpWWB67c2BUFb3g557T/hRo9/WUMZHlgr4Bg8Z4qQgQJlHI4A8SzFVrapvmTF9O7dmYRFZ60YiBhJRCgh1FYhiLAmdvX0CzTOpNE77ME0Zty/nWWzchDtiqrmQDeuv3powQ5ta2eN0FY0InkqDD73lT9c9lEzwUNqgFHs9VQce3TVClFCQrSTfOiYkVJQBmpbq2L6iZavPnAPcoU0dSw0SUTqz/GtrGuXfbyyBniKykOWQWGqwwMA7QiYAxi+IlPdqo+hYHnUt5ZPfnsHJyNiDtnpJyayNBkF6cWoYGAMY92U2hXHF/C1M8uP/ZtYdiuj26UdAdQQSXQErwSOMzt/XWRWAz5GuSBIkwG1H3FabJ2OsUOUhGC6tK4EMtJO0ttC6IBD3kM0ve0tJwMdSfjZo+EEISaeTr9P3wYrGjXqyC1krcKdhMpxEnt5JetoulscpyzhXN5FRpuPHvbeQaKxFAEB6EN+cYN6xD7RYGpXpNndMmZgM5Dcs3YSNFDHUo2LGfZuukSWyUYirJAdYbF3MfqEKmjM+I2EfhA94iG3L7uKrR+GdWD73ydlIB+6hgref1QTlmgmbM3/LeX5GI1Ux1RWpgxpLuZ2+I+IjzZ8wqE4nilvQdkUdfhzI5QDWy+kw5Wgg2pGpeEVeCCA7b85BO3F9DzxB3cdqvBzWcmzbyMiqhzuYqtHRVG2y4x+KOlnyqla8AoWWpuBoYRxzXrfKuILl6SfiWCbjxoZJUaCBj1CjH7GIaDbc9kqBY3W/Rgjda1iqQcOJu2WW+76pZC9QG7M00dffe9hNnseupFL53r8F7YHSwJWUKP2q+k7RdsxyOB11n0xtOvnW4irMMFNV4H0uqwS5ExsmP9AxbDTc9JwgneAT5vTiUSm1E7BSflSt3bfa1tv8Di3R8n3Af7MNWzs49hmauE2wP+ttrq+AsWpFG2awvsuOqbipWHgtuvuaAE+A1Z/7gC9hesnr+7wqCwG8c5yAg3AL1fm8T9AZtp/bbJGwl1pNrE7RuOX7PeMRUERVaPpEs+yqeoSmuOlokqw49pgomjLeh7icHNlG19yjs6XXOMedYm5xH2YxpV2tc0Ro2jJfxC50ApuxGob7lMsxfTbeUv07TyYxpeLucEH1gNd4IKH2LAg5TdVhlCafZvpskfncCfx8pOhJzd76bJWeYFnFciwcYfubRc12Ip/ppIhA1/mSZ/RxjFDrJC5xifFjJpY2Xl5zXdguFqYyTR1zSp1Y9p+tktDYYSNflcxI0iyO4TPBdlRcpeqjK/piF5bklq77VSEaA+z8qmJTFzIWiitbnzR794USKBUaT0NTEsVjZqLaFVqJoPN9ODG70IPbfBHKK+/q/AWR0tJzYHRULOa4MP+W/HfGadZUbfw177G7j/OGbIs8TahLyynl4X4RinF793Oz+BU0saXtUHrVBFT/DnA3ctNPoGbs4hRIjTok8i+algT1lTHi4SxFvONKNrgQFAq2/gFnWMXgwffgYMJpiKYkmW3tTg3ZQ9Jq+f8XN+A5eeUKHWvJWJ2sgJ1Sop+wwhqFVijqWaJhwtD8MNlSBeWNNWTa5Z5kPZw5+LbVT99wqTdx29lMUH4OIG/D86ruKEauBjvH5xy6um/Sfj7ei6UUVk4AIl3MyD4MSSTOFgSwsH/QJWaQ5as7ZcmgBZkzjjU1UrQ74ci1gWBCSGHtuV1H2mhSnO3Wp/3fEV5a+4wz//////////////////////////////////////////////////////////////////////////////////////////////////////////8AAAAAAAAAAAAAAAA=);
+      background-color: var(--rp-base);
+    }
+
+    body {
+      overflow-x: hidden;
+      margin: 0;
+      font-family: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    /* === Spotlight Search Overlay === */
+    .spotlight-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .spotlight-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .spotlight-container {
+      position: absolute;
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%) scale(0.95);
+      width: 90%;
+      max-width: 680px;
+      transition: transform 0.2s ease;
+    }
+
+    .spotlight-overlay.active .spotlight-container {
+      transform: translateX(-50%) scale(1);
+    }
+
+    .spotlight-card {
+      background: var(--rp-base);
+      border-radius: 20px;
+      box-shadow: 
+        0 0 0 1px rgba(255, 255, 255, 0.1),
+        0 25px 80px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+
+    .spotlight-input-wrapper {
+      display: flex;
+      align-items: center;
+      padding: 16px 20px;
+      gap: 14px;
+    }
+
+    .spotlight-icon {
+      width: 24px;
+      height: 24px;
+      color: var(--rp-iris);
+      flex-shrink: 0;
+    }
+
+    .spotlight-input {
+      flex: 1;
+      background: none;
+      border: none;
+      color: var(--rp-text);
+      font-size: 20px;
+      font-family: inherit;
+      font-weight: 500;
+      outline: none;
+    }
+
+    .spotlight-input::placeholder {
+      color: var(--rp-muted);
+    }
+
+    .spotlight-hint {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--rp-muted);
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .spotlight-hint kbd {
+      background: var(--rp-surface);
+      padding: 3px 6px;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 11px;
+    }
+
+    /* Results section */
+    .spotlight-results {
+      display: none;
+      border-top: 1px solid var(--rp-highlight-med);
+      padding: 12px 16px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .spotlight-results.active {
+      display: block;
+    }
+
+    .spotlight-results-text {
+      color: var(--rp-subtle);
+      font-size: 13px;
+    }
+
+    .spotlight-results-query {
+      color: var(--rp-iris);
+      font-weight: 600;
+    }
+
+    .spotlight-results-count {
+      color: var(--rp-muted);
+      margin-left: 8px;
+    }
+
+    .spotlight-loading {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      color: var(--rp-muted);
+      font-size: 13px;
+    }
+
+    .spotlight-loading.active {
+      display: flex;
+    }
+
+    .spotlight-spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--rp-surface);
+      border-top-color: var(--rp-iris);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* === Upload Zone (Fixed at top-right) === */
+    .upload-wrapper {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 100;
+    }
+
+    .upload-zone {
+      background: var(--rp-base);
+      border: 2px dashed var(--rp-highlight-high);
+      border-radius: 16px;
+      padding: 14px 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .upload-zone:hover {
+      border-color: var(--rp-iris);
+      background: rgba(196, 167, 231, 0.1);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-style: solid;
+    }
+
+    .upload-zone.drag-over {
+      border-color: var(--rp-foam);
+      background: rgba(156, 207, 216, 0.15);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transform: scale(1.02);
+      border-style: solid;
+    }
+
+    .upload-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--rp-iris);
+    }
+
+    .upload-text {
+      color: var(--rp-text);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .file-input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    /* Upload Progress */
+    .upload-progress {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: var(--rp-base);
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .upload-progress.active {
+      display: block;
+    }
+
+    .progress-bar {
+      height: 4px;
+      background: var(--rp-highlight-med);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--rp-iris), var(--rp-foam));
+      transition: width 0.2s ease;
+    }
+
+    .progress-text {
+      color: var(--rp-muted);
+      font-size: 11px;
+    }
+
+    /* === Search Hint (bottom center) === */
+    .search-hint {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--rp-base);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      color: var(--rp-muted);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .search-hint.hidden {
+      opacity: 0;
+      transform: translateX(-50%) translateY(20px);
+      pointer-events: none;
+    }
+
+    .search-hint kbd {
+      background: var(--rp-surface);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-weight: 600;
+      color: var(--rp-iris);
+    }
+
+    /* === Gallery Boxes === */
+    .box {
+      position: absolute;
+      overflow: hidden;
+      background-color: var(--rp-surface);
+      border-radius: 16px;
+      box-shadow:
+        0 0px 2px 0 rgba(255, 255, 255, 0.2),
+        0 4px 28px 0 rgba(0, 0, 0, 0.4);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      cursor: pointer;
+    }
+
+    .box img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .box .score-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 1;
+    }
+
+    .box .score-badge.hidden {
+      display: none;
+    }
+
+    /* === Empty State === */
+    .empty-state {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: var(--rp-muted);
+      display: none;
+    }
+
+    .empty-state.active {
+      display: block;
+    }
+
+    .empty-icon {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+
+    .empty-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--rp-text);
+      margin-bottom: 8px;
+    }
+
+    /* === Photo Count Badge === */
+    .photo-count {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      background: var(--rp-base);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      color: var(--rp-muted);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+      z-index: 100;
+    }
+
+    .photo-count span {
+      color: var(--rp-iris);
+      font-weight: 700;
+    }
+
+    /* === Toast Notifications === */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toast {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--rp-base);
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+      color: var(--rp-text);
+      font-size: 14px;
+      font-weight: 500;
+      animation: slideIn 0.3s ease;
+    }
+
+    .toast.success { border-left: 3px solid var(--rp-foam); }
+    .toast.error { border-left: 3px solid var(--rp-love); }
+    .toast.info { border-left: 3px solid var(--rp-iris); }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(100%); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .toast-exit {
+      animation: slideOut 0.3s ease forwards;
+    }
+
+    @keyframes slideOut {
+      to { opacity: 0; transform: translateX(100%); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Spotlight Search Overlay -->
+  <div class="spotlight-overlay" id="spotlight-overlay">
+    <div class="spotlight-container">
+      <div class="spotlight-card">
+        <div class="spotlight-input-wrapper">
+          <svg class="spotlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input 
+            type="text" 
+            id="spotlight-input" 
+            class="spotlight-input" 
+            placeholder="Search photos..."
+            autocomplete="off"
+          >
+          <div class="spotlight-hint">
+            <kbd>Enter</kbd> to search
+            <kbd>Esc</kbd> to close
+          </div>
+        </div>
+        <div class="spotlight-results" id="spotlight-results">
+          <div class="spotlight-loading" id="spotlight-loading">
+            <div class="spotlight-spinner"></div>
+            <span>Searching...</span>
+          </div>
+          <div class="spotlight-results-text" id="spotlight-results-text">
+            <span class="spotlight-results-query" id="spotlight-results-query"></span>
+            <span class="spotlight-results-count" id="spotlight-results-count"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload Zone -->
+  <div class="upload-wrapper">
+    <div class="upload-zone" id="upload-zone">
+      <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="17 8 12 3 7 8"/>
+        <line x1="12" y1="3" x2="12" y2="15"/>
+      </svg>
+      <span class="upload-text">Upload</span>
+      <input 
+        type="file" 
+        id="file-input" 
+        class="file-input" 
+        multiple 
+        accept="image/jpeg,image/png,image/webp,image/gif"
+      >
+    </div>
+    <div class="upload-progress" id="upload-progress">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <span class="progress-text" id="progress-text">Uploading...</span>
+    </div>
+  </div>
+
+  <!-- Search Hint -->
+  <div class="search-hint" id="search-hint">
+    Press <kbd>F</kbd> to search
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" id="empty-state">
+    <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+      <circle cx="8.5" cy="8.5" r="1.5"/>
+      <polyline points="21 15 16 10 5 21"/>
+    </svg>
+    <div class="empty-title">No photos yet</div>
+    <div>Upload some photos to get started</div>
+  </div>
+
+  <!-- Photo Count -->
+  <div class="photo-count" id="photo-count">
+    <span id="count-number">0</span> photos
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
